@@ -1,0 +1,27 @@
+* note per il programma iCasa
+
+01/04/2018
+* per semplificare la vita con i comandi vocali accetto qualsiasi parola che inizi per la lettera che identifica l'utenza
+	C	cancello
+	G	garage
+	A	portina cancello (la prima che si accede arrivando da fuori)
+	B	porta ingresso (la seconda che si accede)
+
+* comandi
+	C	cancello
+	G	garage
+	PC	portina cancello
+	PI	porta ingresso
+		si possono mettere piu' comandi nello stesso sms
+		mettendo ? in fondo viene mandato sms in risposta alla ricezione del sms
+		mettendo ! in testa si possono spedire comandi diretti per Arduino tra cui 
+			RPx  fa' il pulse
+			RWx	switcha (commuta) il valore attuale
+			RSx	setta a 1 
+			RRx	resetta a 0
+* analizzati segnali sensori dell'antifurto
+	vengono alimentati in alternata
+		strano anche questo perche' la documentazione chiede 12V continua ... non e' che si e' scollegata la terra?
+	il giallo e il verde oscillano entrambe rispetto a terra
+	tra il giallo e il verde c'e' una tensione costante di 12v che sale a 14V se il sensore rileva un passaggio, strano e difficile da rilevare
+	* Strano perche' dalla documentazione del sensore sembrerebbe che chiuda un contatto di un rele', posso provare a scollegare giallo e verde dalla scheda
