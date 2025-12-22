@@ -133,7 +133,7 @@ public class CBluetooth {
                         {
                             szMsg=szMsg.substring(0, szMsg.length()-1);
                             sendFeedback=true;
-                            sendSMS(szPhone, "Usare: A=PortaCancello, B=PortaScale, C=Cancello, G=Garage, L=LuciScale, S=Striscia led 60s (S10 per accesa per 10s)" );
+                            sendSMS(szPhone, "Usare: A=PortaCancello, B=PortaScale, C=Cancello, G=Garage, S=luciScale, L=Luci Led 60s (S10 per accesa per 10s)" );
                             return;
                         }
 
@@ -160,8 +160,15 @@ public class CBluetooth {
                             int delay;
                             String opt;
 
+                            if (szMsg.equalsIgnoreCase("Ci") || szMsg.equalsIgnoreCase("Cancello intelligente"))
+                            { // se e' notte accendo anche i LED
+                                if (isNight())
+                                    szMsg="C L";
+                                else
+                                    szMsg="C";
+                            }
                             szArr=szMsg.split(" ");
-                            szSend = "RP";
+                            szSend = ""; //""RP";
                             MyApp.logDebug("CBluetooth.taskSms: len=" + szArr.length);
                             for (int i=0; i<szArr.length; ++i)
                             {
@@ -185,17 +192,17 @@ public class CBluetooth {
                                 else if (szMsg.equalsIgnoreCase("P") || szMsg.equalsIgnoreCase("Porte"))
                                 {
                                         // con Porte apro entrambe senza mettere la ripetizione sul Pi tanto arriverei comunque tardi
-                                    szSend += "34";
+                                    //szSend += "34"; // non piu' gestito il multi rele nello stesso RP
                                     iRele=5;
                                 }
-                                else if (szMsg.equalsIgnoreCase("5") || szMsg.substring(0, 1).equalsIgnoreCase("L")) //  szMsg.equalsIgnoreCase("Ls") || szMsg.equalsIgnoreCase("LuciScale"))
+                                else if (szMsg.equalsIgnoreCase("5") || szMsg.substring(0, 1).equalsIgnoreCase("S")) //  szMsg.equalsIgnoreCase("S") || szMsg.equalsIgnoreCase("Scale"))
                                     iRele=5;
-                                else if (szMsg.equalsIgnoreCase("6") || szMsg.substring(0, 1).equalsIgnoreCase("S")) // Striscia Led che illumina il cortile
+                                else if (szMsg.equalsIgnoreCase("6") || szMsg.substring(0, 1).equalsIgnoreCase("L")) // Luci Led: Striscia Led che illumina il cortile
                                 {
                                     int j0, j1;
                                     iRele = 6;
-                                    delay=60;   // di default faccio tenere il rele' acceso per 60 s
-                                    // cerco la parte numerica che segue la "S"
+                                    delay=180;   // di default faccio tenere il rele' acceso per 3 minuti
+                                    // cerco la parte numerica che segue la "L"
                                     j0=0;
                                     j1=0;
                                     for (int j=1; j<szMsg.length(); ++j)
@@ -203,23 +210,48 @@ public class CBluetooth {
                                         if (j0==0)
                                         {   // cerco l'inizio della parte numerica
                                             if (Character.isDigit(szMsg.charAt(j)))
-                                             j0=j;
+                                                j0=j;
                                         }
                                         else
                                         {   // cerco il temine della parte numerica
                                             if (!Character.isDigit(szMsg.charAt(j)))
                                             {
-                                                j1=j-1;
+                                                j1=j;
                                                 break;
                                             }
                                         }
                                     }
                                     if (j0>0)
                                     {
+                                        int k;
+                                        k=0;
                                         if (j1==0)
-                                            j1=szMsg.length();
+                                        {
+                                            j1 = szMsg.length();
+                                        }
+                                        else
+                                        {
+                                            MyApp.logDebug("szMsg= "+szMsg + " j1="+j1);
+                                            // cerco l'eventuale lettera 's' o 'm'
+                                            if (szMsg.charAt(j1)=='s')
+                                                k=1;
+                                            else if (szMsg.charAt(j1)=='m')
+                                                k=60;
+                                            else if (szMsg.charAt(j1)=='h')
+                                                k=3600;
+                                        }
                                         // estraggo il delay dalla parte numerica
                                         delay=Integer.decode(szMsg.substring(j0, j1-j0+1));
+                                            // se il valore e' sotto i 30, lo intendo come minuti
+                                        if (k==0)
+                                        {
+                                            // se non e' stato specificato un k, do di default "minuti" se il valore e' sotto i 30
+                                            if (delay<30)
+                                                k=60;
+                                            else
+                                                k=1;
+                                        }
+                                        delay *= k;
                                     }
                                     opt = "t" + Integer.toString(delay);
                                 }
@@ -228,12 +260,13 @@ public class CBluetooth {
                                 else if (szMsg.equalsIgnoreCase("8"))
                                     iRele=8;
                                 if (iRele>0) {
+                                    szSend += "RP";
                                     szSend += iRele;
                                     szSend += opt;
+                                    szSend += "!";
                                     toSend=true;
                                 }
                             }
-                            szSend += "!";
                         }
                         if (toSend)
                         {
@@ -252,6 +285,8 @@ public class CBluetooth {
                                 sendData(szSend, szPhone);
                             else
                                 sendData(szSend, null);
+                            MyApp.getGlobals().logs.add("BT send: "+szSend);
+
                         }
                         else
                             MyApp.logDebug("CBluetooth.taskSms: message not handled '" + szMsg + "' in " + szAll);
@@ -267,6 +302,15 @@ public class CBluetooth {
                 MyApp.logDebug("CBluetooth.taskSms: missing '@' in " + SMSReceiver.szLastSms);
             }
         }
+    }
+
+    protected static boolean isNight() {
+        Calendar cal = Calendar.getInstance();
+        double dHour = cal.get(Calendar.HOUR_OF_DAY)+cal.get(Calendar.MINUTE)/100;
+        int month = cal.get(Calendar.MONTH);
+        double[] sunRise = {8.04,   7.33,  6.41,  6.44,  5.59,  5.40,  5.54,  6.28,  7.05,  7.43,  7.25,  7.59};
+        double[] sunFall = {17.09, 17.52, 18.33, 20.13, 20.50, 21.17, 21.14, 20.38, 19.42, 18.46, 17.01, 16.46};
+        return dHour<sunRise[month] || dHour>sunFall[month];
     }
 
     // spedisce la stringa cosi com'e', senza appendere nulla
@@ -394,7 +438,7 @@ public class CBluetooth {
                 }
                 else if (mmInputStream==null){
                     if (connect()){
-                        sendSMS(MyApp.myAppGlobals.phoneNumber, "BT Connected: tornata connessione");
+                        //###sendSMS(MyApp.myAppGlobals.phoneNumber, "BT Connected: tornata connessione");
                     }
                     else
                         delay=10000;    // provo a ricollegarmi da 10s
@@ -491,7 +535,7 @@ public class CBluetooth {
                     {
                         MyApp.logDebug("threadArduino: timeout RX bluetooth, try to reconnect");
                         closeBT();
-                        sendSMS(MyApp.myAppGlobals.phoneNumber, "BT timeout: saltata corrente?");
+                        //###sendSMS(MyApp.myAppGlobals.phoneNumber, "BT timeout: saltata corrente?");
                         delay=500; // preferisco dare il tempo di stabilizzare la connessione
                     }
                 }
@@ -556,6 +600,11 @@ public class CBluetooth {
         //mentre funziona con (piu' lungo, con lettere accentate ...)
         //  Nel mondo assurdo, il valore di una nozione o di una vita viene misurato in base alla sua infecondità.
         try {
+            if (false)
+            {
+                MyApp.logDebug("sendSMS: skipped" + message + " to " + phoneNumber);
+                return ;    // per ora skippo l'invio di sms
+            }
 
             MyApp.logDebug("sendSMS: " + message + " to " + phoneNumber);
             if (message.length()>120)
