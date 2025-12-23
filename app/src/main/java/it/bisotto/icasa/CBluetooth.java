@@ -276,9 +276,7 @@ public class CBluetooth {
                                 // se il programma e' attivo e se Arduino comunica
                                 sendSMS(szPhone, szMsg + " ricevuto");
                             }
-                            if (MyApp.getGlobals().feedbackSMS==0)
-                                sendFeedback=false;
-                            else if(MyApp.getGlobals().feedbackSMS==1)
+                            if(MyApp.getGlobals().sendSmsFeedback)
                                 sendFeedback=true;
                             MyApp.logDebug("CBluetooth.taskSms: sending to Arduino:" + szSend);
                             if (sendFeedback)
@@ -438,7 +436,8 @@ public class CBluetooth {
                 }
                 else if (mmInputStream==null){
                     if (connect()){
-                        //###sendSMS(MyApp.myAppGlobals.phoneNumber, "BT Connected: tornata connessione");
+                        if(MyApp.getGlobals().sendSmsConn)
+                            sendSMS(MyApp.myAppGlobals.phoneNumber, "BT Connected: tornata connessione");
                     }
                     else
                         delay=10000;    // provo a ricollegarmi da 10s
@@ -535,7 +534,8 @@ public class CBluetooth {
                     {
                         MyApp.logDebug("threadArduino: timeout RX bluetooth, try to reconnect");
                         closeBT();
-                        //###sendSMS(MyApp.myAppGlobals.phoneNumber, "BT timeout: saltata corrente?");
+                        if(MyApp.getGlobals().sendSmsConn)
+                            sendSMS(MyApp.myAppGlobals.phoneNumber, "BT timeout: saltata corrente?");
                         delay=500; // preferisco dare il tempo di stabilizzare la connessione
                     }
                 }
@@ -600,7 +600,7 @@ public class CBluetooth {
         //mentre funziona con (piu' lungo, con lettere accentate ...)
         //  Nel mondo assurdo, il valore di una nozione o di una vita viene misurato in base alla sua infecondità.
         try {
-            if (false)
+            if (MyApp.getGlobals().skipAllSms)
             {
                 MyApp.logDebug("sendSMS: skipped" + message + " to " + phoneNumber);
                 return ;    // per ora skippo l'invio di sms

@@ -7,45 +7,39 @@
     android:orientation="vertical"
     tools:context="it.bisotto.icasa.BluetoothActivity">
 
-    <TextView android:text="@string/service_hdr" android:layout_width="wrap_content"
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:id="@+id/textView" />
+        android:text="@string/service_hdr" />
 
     <Button
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Start"
+        android:text="Start - not implemented"
         android:id="@+id/bt_start" />
 
     <Button
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Stop"
+        android:text="Stop - not implemented"
         android:id="@+id/bt_stop" />
 
-    <EditText
+    <CheckBox
+        android:id="@+id/check_sms_conn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/bt_entry" />
-    <TextView
+        android:text="Send SMS on connection rise/fall" />
+
+    <CheckBox
+        android:id="@+id/check_sms_feedbak"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/bt_label" />
+        android:text="Send SMS with BT messages" />
 
-    <TextView
-        android:id="@+id/textClock"
-        android:layout_width="fill_parent"
+    <CheckBox
+        android:id="@+id/check_sms_skip"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text=":::"
-        android:gravity="center"
-        android:textAlignment="center" />
-
-    <TextView
-        android:id="@+id/textSms"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:text="sms"
-        android:gravity="center"
-        android:textAlignment="center" />
-
+        android:text="Skip all SMS" />
 </LinearLayout>

@@ -39,6 +39,11 @@ public class MyApp extends Application {
         myAppGlobals.phoneNumber=settings.getString("phoneNumber", "+393282241277");
         myAppGlobals.message=settings.getString("message", "Ciau");
         myAppGlobals.aforismi_array= getResources().getStringArray(R.array.aforismi_array);
+
+        myAppGlobals.sendSmsFeedback=settings.getBoolean("sendSmsFeedback", false);
+        myAppGlobals.sendSmsConn=settings.getBoolean("sendSmsConn", true);
+        myAppGlobals.skipAllSms=settings.getBoolean("skipAllSms", false);
+
         Log.i("MainActivity", "loadPrefs: " + myAppGlobals.phoneNumber + " " + myAppGlobals.message);
     }
     // chiamata da me quando la main activity va in pausa
@@ -55,6 +60,10 @@ public class MyApp extends Application {
         editor.clear();
         editor.putString("phoneNumber", myAppGlobals.phoneNumber);
         editor.putString("message", myAppGlobals.message);
+        editor.putBoolean("sendSmsFeedback", myAppGlobals.sendSmsFeedback);
+        editor.putBoolean("sendSmsConn", myAppGlobals.sendSmsConn);
+        editor.putBoolean("skipAllSms", myAppGlobals.skipAllSms);
+
         editor.commit();
     }
     public static MyAppGlobals getGlobals(){
@@ -99,7 +108,10 @@ class MyAppGlobals {
     protected String szSN="001";	// numero di serie dell'applicazione, potra' venir comodo per future protezioni
     protected CContactUtils contactUtils;
     protected CLogs logs;
-    protected int feedbackSMS=1;  // 0 mai, 1 sempre, 2 solo se c'e' il ?
+    //protected int feedbackSMS=1;  // 0 mai, 1 sempre, 2 solo se c'e' il ?
+    protected boolean sendSmsFeedback;  // fa mandare un SMS con tutto il traffico bluetooth
+    protected boolean sendSmsConn;  // fa mandare un SMS quando cade/torna la connessione
+    protected boolean skipAllSms;  // fa ignorare qualsiasi trasmissione di SMS
     protected String[] aforismi_array;
 
     MyAppGlobals() {

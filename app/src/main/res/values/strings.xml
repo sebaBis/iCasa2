@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">iCasa</string>
 
-    <string name="main_hint">Applicazione per la gestione SMS</string>
+    <string name="main_hint">Applicazione per la gestione domotica iCasa</string>
     <string name="main_edit">Edit</string>
     <string name="send_sms_hint">Spedizione di un sms</string>
     <string name="action_settings">Settings</string>
@@ -17,7 +17,7 @@
     <string name="title_activity_service">ServiceActivity</string>
     <string name="title_activity_log">LogActivity</string>
     <string name="button_service">Service</string>
-    <string name="service_hdr">Service</string>
+    <string name="service_hdr">Service text</string>
     <string name="local_service_started">Service started</string>
     <string name="local_service_label">Service label</string>
     <string name="button_log">Log</string>
