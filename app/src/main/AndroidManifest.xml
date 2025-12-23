@@ -35,7 +35,7 @@
             android:parentActivityName=".MainActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="it.bisotto.icasa.MainActivity" />
+                android:value="it.bisotto.icasa2.MainActivity" />
         </activity>
         // SMS Receiver
         <receiver android:name=".SMSReceiver">
@@ -51,7 +51,7 @@
                 <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
             </intent-filter>
             <intent-filter>
-                <action android:name="it.bisottos.iCasa.ACTION_PULSE_SERVER_ALARM" />
+                <action android:name="it.bisottos.iCasa2.ACTION_PULSE_SERVER_ALARM" />
             </intent-filter>
         </receiver>
 
@@ -61,7 +61,7 @@
             android:parentActivityName=".MainActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="it.bisotto.icasa.MainActivity" />
+                android:value="it.bisotto.icasa2.MainActivity" />
         </activity>
         <activity
             android:name=".BluetoothActivity"
@@ -69,7 +69,7 @@
             android:parentActivityName=".MainActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="it.bisotto.icasa.MainActivity" />
+                android:value="it.bisotto.icasa2.MainActivity" />
         </activity>
         <activity
             android:name=".ServiceActivity"
@@ -78,7 +78,7 @@
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="it.bisotto.icasa.MainActivity" />
+                android:value="it.bisotto.icasa2.MainActivity" />
         </activity>
 
         <service android:name=".MonitorService" />
@@ -89,7 +89,7 @@
             android:parentActivityName=".MainActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="it.bisotto.icasa.MainActivity" />
+                android:value="it.bisotto.icasa2.MainActivity" />
         </activity>
     </application>
 

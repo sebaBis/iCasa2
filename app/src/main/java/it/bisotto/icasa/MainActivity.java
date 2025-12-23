@@ -1,4 +1,4 @@
-package it.bisotto.icasa;
+package it.bisotto.icasa2;
 
 import android.content.Intent;
 import android.support.v7.app.AppCompatActivity;
@@ -9,7 +9,7 @@ import android.view.View;
 
 public class MainActivity extends AppCompatActivity {
     // nome di parametro passato tra le attivita'
-    public final static String EXTRA_MESSAGE = "it.bisotto.icasa.MESSAGE";
+    public final static String EXTRA_MESSAGE = "it.bisotto.icasa2.MESSAGE";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

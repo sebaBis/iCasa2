@@ -3,7 +3,7 @@ apply plugin: 'com.android.application'
 android {
     compileSdkVersion 23
     defaultConfig {
-        applicationId "it.bisotto.icasa"
+        applicationId "it.bisotto.icasa2"
         minSdkVersion 10
         targetSdkVersion 23
         versionCode 1
@@ -17,7 +17,7 @@ android {
     }
     productFlavors {
     }
-    namespace 'it.bisotto.icasa'
+    namespace 'it.bisotto.icasa2'
 }
 
 dependencies {

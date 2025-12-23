@@ -1,7 +1,7 @@
 <resources>
-    <string name="app_name">iCasa</string>
+    <string name="app_name">iCasa2</string>
 
-    <string name="main_hint">Applicazione per la gestione domotica iCasa</string>
+    <string name="main_hint">Applicazione per la gestione domotica iCasa2 web</string>
     <string name="main_edit">Edit</string>
     <string name="send_sms_hint">Spedizione di un sms</string>
     <string name="action_settings">Settings</string>

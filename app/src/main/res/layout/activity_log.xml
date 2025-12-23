@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context="it.bisotto.icasa.LogActivity">
+    tools:context="it.bisotto.icasa2.LogActivity">
 
     <RelativeLayout
         android:layout_width="match_parent"

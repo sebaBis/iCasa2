@@ -1,4 +1,4 @@
-package it.bisotto.icasa;
+package it.bisotto.icasa2;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -12,7 +12,7 @@ import android.content.Intent;
 public class LaunchReceiver extends BroadcastReceiver {
 
     public static final String ACTION_PULSE_SERVER_ALARM =
-            "it.bisottos.iCasa.ACTION_PULSE_SERVER_ALARM";
+            "it.bisottos.iCasa2.ACTION_PULSE_SERVER_ALARM";
 
     @Override
     public void onReceive(Context context, Intent intent) {

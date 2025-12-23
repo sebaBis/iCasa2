@@ -1,4 +1,4 @@
-package it.bisotto.icasa;
+package it.bisotto.icasa2;
 
 import java.util.ArrayList;
 import java.util.List;

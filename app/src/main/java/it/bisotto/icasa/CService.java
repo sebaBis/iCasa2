@@ -1,4 +1,4 @@
-package it.bisotto.icasa;
+package it.bisotto.icasa2;
 
 import android.app.Notification;
 import android.app.NotificationManager;

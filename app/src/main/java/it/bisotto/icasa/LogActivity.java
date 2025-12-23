@@ -1,4 +1,4 @@
-package it.bisotto.icasa;
+package it.bisotto.icasa2;
 
 import android.os.Handler;
 import android.support.v7.app.AppCompatActivity;

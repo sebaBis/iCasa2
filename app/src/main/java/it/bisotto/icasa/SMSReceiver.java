@@ -1,4 +1,4 @@
-package it.bisotto.icasa;
+package it.bisotto.icasa2;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -12,7 +12,7 @@ import android.util.Log;
 public class SMSReceiver extends BroadcastReceiver {
     private final String DEBUG_TAG = getClass().getSimpleName().toString();
     private static final String ACTION_SMS_RECEIVED = "android.provider.Telephony.SMS_RECEIVED";
-    public static final String ACTION_PULSE_SMS_ALARM ="is.bisotto.iCasa.ACTION_PULSE_SMS_ALARM";
+    public static final String ACTION_PULSE_SMS_ALARM ="is.bisotto.iCasa2.ACTION_PULSE_SMS_ALARM";
     private Context mContext;
     private Intent mIntent;
     protected static String szLastSms;
