@@ -1,6 +1,6 @@
 package it.bisotto.icasa2;
 
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.text.format.Time;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
